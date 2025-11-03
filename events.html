@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenCTI - Events</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>OpenCTI</span>
+            </div>
+            <span class="dashboard-label">EVENTS</span>
+        </div>
+        <div class="header-center">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search events, schedules, alerts...">
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </button>
+            <button class="icon-btn">
+                <i class="fas fa-cog"></i>
+            </button>
+            <button class="icon-btn">
+                <i class="fas fa-user"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="nav-section">
+                <div class="nav-item" onclick="navigateTo('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('activities')">
+                    <i class="fas fa-bolt"></i>
+                    <span>Activities</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('analysis')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analysis</span>
+                </div>
+                <div class="nav-item active" onclick="navigateTo('events')">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Events</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('investigations')">
+                    <i class="fas fa-search"></i>
+                    <span>Investigations</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('threats')">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Threats</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('observables')">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Observables</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('knowledge')">
+                    <i class="fas fa-book"></i>
+                    <span>Knowledge</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('entities')">
+                    <i class="fas fa-cube"></i>
+                    <span>Entities</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('reports')">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('arsenal')">
+                    <i class="fas fa-database"></i>
+                    <span>Arsenal</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('data')">
+                    <i class="fas fa-folder"></i>
+                    <span>Data</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="events-header">
+                <h1>Event Management Center</h1>
+                <p>Scheduled events, alerts, and incident timelines</p>
+            </div>
+
+            <div class="events-grid">
+                <!-- Event Calendar -->
+                <div class="event-card large-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-calendar"></i> EVENT CALENDAR</h3>
+                        <button class="btn-primary">
+                            <i class="fas fa-plus"></i> Add Event
+                        </button>
+                    </div>
+                    <div class="calendar-container">
+                        <canvas id="eventCalendarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Upcoming Events -->
+                <div class="event-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-clock"></i> UPCOMING EVENTS</h3>
+                    </div>
+                    <div class="upcoming-events">
+                        <div class="event-item">
+                            <div class="event-time">14:00 UTC</div>
+                            <div class="event-details">
+                                <div class="event-title">Security Patch Deployment</div>
+                                <div class="event-type">Maintenance</div>
+                            </div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-time">16:30 UTC</div>
+                            <div class="event-details">
+                                <div class="event-title">Threat Intelligence Update</div>
+                                <div class="event-type">Update</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Actions -->
+                <div class="event-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-bolt"></i> EVENT ACTIONS</h3>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="action-btn">
+                            <i class="fas fa-bell"></i>
+                            <span>Set Alert</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-calendar-plus"></i>
+                            <span>Schedule Event</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-history"></i>
+                            <span>View History</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

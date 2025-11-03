@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DP-900 • Identify Data Services — Tutorial Module</title>
+  <style>
+    :root{
+      --bg:#f7f9fc; --ink:#182033; --muted:#51607a; --brand:#2b7de9; --brand2:#7c3aed;
+      --card:#ffffff; --soft:#eef3fb; --line:#e5eaf2; --radius:14px; --shadow:0 6px 18px rgba(14,17,23,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,Segoe UI,Roboto,Inter,Arial}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+    nav{background:#fff;border-right:1px solid var(--line);padding:18px;position:sticky;top:0;height:100vh;overflow:auto}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:#111}
+    .brand .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+    .toc{margin-top:16px}
+    .toc a{display:block;padding:10px 12px;border-radius:10px;color:var(--muted)}
+    .toc a.active,.toc a:hover{background:var(--soft);color:var(--ink)}
+    main{padding:28px}
+    .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .pill{background:var(--soft);border:1px solid var(--line);padding:8px 12px;border-radius:999px;color:#2b3a57;font-weight:600}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+    .grid{display:grid;gap:18px}
+    .grid-2{grid-template-columns:1fr 1fr}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    @media(max-width:1080px){.grid-3{grid-template-columns:1fr 1fr}}
+    @media(max-width:980px){.wrap{grid-template-columns:1fr} nav{position:relative;height:auto} .grid-2{grid-template-columns:1fr} .grid-3{grid-template-columns:1fr}}
+    h1{font-size:clamp(22px,3.2vw,34px);margin:0 0 4px}
+    h2{margin:.2rem 0 .6rem}
+    h3{margin:.6rem 0 .4rem}
+    .muted{color:var(--muted)}
+    .note,.tip{border-radius:12px;padding:12px 14px;margin:10px 0;border:1px solid}
+    .note{background:#f7fbff;border-color:#cfe3ff}
+    .tip{background:#eefdf4;border-color:#c9eed8;color:#0f5132}
+    table{border-collapse:collapse;width:100%}
+    th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left}
+    th{background:#f9fbff;color:#324052}
+    .chip{display:inline-flex;gap:8px;align-items:center;background:var(--soft);border:1px solid var(--line);padding:6px 10px;border-radius:999px;color:#2b3a57;font-weight:600}
+    .svc{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+    .svc h3{margin:0 0 4px}
+    .svc ul{margin:6px 0 0 18px}
+    .btn{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:none;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700}
+    .btn.secondary{background:#fff;color:#1f2a44;border:1px solid var(--line)}
+    /* Selector */
+    .selector{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+    .sel{background:#fff;border:1px solid var(--line);padding:12px;border-radius:12px;cursor:pointer}
+    .sel input{accent-color:var(--brand)}
+    .result{border:1px dashed var(--line);border-radius:12px;padding:12px}
+    /* Quiz */
+    .quiz .q{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+    .quiz .q+.q{margin-top:12px}
+    .opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);padding:8px 10px;border-radius:10px;cursor:pointer;background:#fafbff}
+    .opt input{accent-color:var(--brand)}
+    .opt.correct{border-color:#26a269;background:#f0fff6}
+    .opt.wrong{border-color:#e11d48;background:#fff5f7}
+    footer{opacity:.75;margin:28px 0 10px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand"><span class="dot"></span> DP-900 Tutorials</div>
+    <div class="toc">
+      <a class="active" href="#intro">Intro</a>
+      <a href="#azuresql">Azure SQL Family</a>
+      <a href="#ossdb">Open-source Databases</a>
+      <a href="#cosmos">Azure Cosmos DB</a>
+      <a href="#storage">Azure Storage & Data Lake</a>
+      <a href="#adf">Azure Data Factory</a>
+      <a href="#fabric">Microsoft Fabric</a>
+      <a href="#databricks">Azure Databricks</a>
+      <a href="#stream">Azure Stream Analytics</a>
+      <a href="#adx">Azure Data Explorer</a>
+      <a href="#purview">Microsoft Purview</a>
+      <a href="#selector">Service Selector</a>
+      <a href="#quiz">MCQs</a>
+    </div>
+  </nav>
+  <main>
+    <div class="head">
+      <div>
+        <h1>Identify Data Services</h1>
+        <div class="muted">Understand core Azure data services across transactional and analytical workloads — what they do and when to use them.</div>
+      </div>
+      <div class="chip">🏅 100 XP • ⏱️ ~5 min</div>
+    </div>
+
+    <section id="intro" class="card" style="margin-top:16px">
+      <h2>Azure Data Services Overview</h2>
+      <p>Azure provides managed services for relational and non‑relational storage, batch and streaming pipelines, analytics engines, governance, and visualization. This module summarizes the <b>most common</b> services you’ll encounter in modern solutions.</p>
+      <div class="note">This isn’t an exhaustive list. Azure has additional specialized services; DP‑900 focuses on foundations needed for transactional + analytical design.</div>
+    </section>
+
+    <section id="azuresql" class="card grid grid-3" style="margin-top:16px">
+      <div class="svc">
+        <h3>Azure SQL Database (PaaS)</h3>
+        <p>Fully managed SQL Server database in Azure. Handles patching, backups, HA; you manage schema and performance.</p>
+        <ul>
+          <li>Best for: cloud‑native transactional apps (OLTP)</li>
+          <li>Scaling: serverless or provisioned compute, elastic pools</li>
+          <li>Use for ETL source or direct analytics for small teams</li>
+        </ul>
+      </div>
+      <div class="svc">
+        <h3>Azure SQL Managed Instance</h3>
+        <p>Managed SQL Server instance with high compatibility (Agent, cross‑DB features).</p>
+        <ul>
+          <li>Best for: near lift‑and‑shift from on‑prem SQL Server</li>
+          <li>More control than SQL DB; more ops responsibility</li>
+        </ul>
+      </div>
+      <div class="svc">
+        <h3>SQL Server on Azure VM (IaaS)</h3>
+        <p>Full control over OS and SQL Server, you handle everything.</p>
+        <ul>
+          <li>Best for: legacy apps, custom extensions, OS access</li>
+          <li>Max configurability; highest admin overhead</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="ossdb" class="card grid grid-3" style="margin-top:16px">
+      <div class="svc">
+        <h3>Azure Database for MySQL</h3>
+        <p>Managed MySQL (common in LAMP stacks).</p>
+        <ul><li>OLTP for web apps</li><li>Flexible server tiers; read replicas</li></ul>
+      </div>
+      <div class="svc">
+        <h3>Azure Database for MariaDB</h3>
+        <p>Managed MariaDB (MySQL‑derived) with performance optimizations.</p>
+        <ul><li>Oracle‑compatibility features</li><li>OLTP workloads</li></ul>
+      </div>
+      <div class="svc">
+        <h3>Azure Database for PostgreSQL</h3>
+        <p>Managed Postgres with advanced types and extensions.</p>
+        <ul><li>Hybrid relational‑object features</li><li>JSONB, PostGIS, rich indexing</li></ul>
+      </div>
+    </section>
+
+    <section id="cosmos" class="card grid grid-2" style="margin-top:16px">
+      <div>
+        <h2>Azure Cosmos DB (NoSQL)</h2>
+        <p>Globally distributed, multi‑model database. Store JSON documents, key‑value, column‑family, and graph data via multiple APIs (Core/SQL, MongoDB, Cassandra, Gremlin, Table).</p>
+        <ul>
+          <li>Massive scale, low‑latency reads/writes</li>
+          <li>Global distribution + multi‑region write</li>
+          <li>Tunable consistency levels</li>
+        </ul>
+      </div>
+      <div class="tip">Common uses: user profiles, catalogs, IoT events, clickstreams, and any workload needing high throughput with flexible schema.</div>
+    </section>
+
+    <section id="storage" class="card grid grid-2" style="margin-top:16px">
+      <div>
+        <h2>Azure Storage</h2>
+        <ul>
+          <li><b>Blob</b>: large binary/object storage; basis for data lakes</li>
+          <li><b>File</b>: SMB file shares</li>
+          <li><b>Table</b>: key‑value store</li>
+        </ul>
+        <div class="note">Enable <b>Hierarchical Namespace</b> on Blob to create <b>Azure Data Lake Storage Gen2</b> (folders + ACLs for big‑data analytics).</div>
+      </div>
+      <div>
+        <h3>Typical Uses</h3>
+        <ul>
+          <li>Raw → curated zones in a data lake</li>
+          <li>Staging for ETL/ELT pipelines</li>
+          <li>Archival, backups, ML feature files</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="adf" class="card grid grid-2" style="margin-top:16px">
+      <div>
+        <h2>Azure Data Factory (Pipelines)</h2>
+        <p>Build and schedule pipelines to move/transform data. Integrates with compute (Databricks, Synapse/Fabric, Azure Functions) and hundreds of connectors.</p>
+        <ul>
+          <li>ETL/ELT orchestration with triggers</li>
+          <li>Mapping and wrangling data flows</li>
+          <li>Managed integration runtimes for hybrid connectivity</li>
+        </ul>
+      </div>
+      <div class="tip">Data engineers use ADF to ingest from OLTP systems, transform at scale, and land in a warehouse or lakehouse for analytics.</div>
+    </section>
+
+    <section id="fabric" class="card grid grid-2" style="margin-top:16px">
+      <div>
+        <h2>Microsoft Fabric (Unified Analytics)</h2>
+        <p>SaaS analytics with <b>OneLake</b> at the center. Combines ingestion, lakehouse, warehouse, real‑time analytics, Data Science, BI, governance, and AI‑powered experiences.</p>
+        <ul>
+          <li>Lakehouse + Warehouse in one platform</li>
+          <li>Data Factory experiences built‑in</li>
+          <li>Power BI visuals + AI features</li>
+        </ul>
+      </div>
+      <div class="note">Fabric streamlines end‑to‑end analytics for teams that want an integrated experience over a governed lakehouse.</div>
+    </section>
+
+    <section id="databricks" class="card grid grid-2" style="margin-top:16px">
+      <div>
+        <h2>Azure Databricks (Spark + Notebooks)</h2>
+        <p>Managed Databricks workspace for large‑scale analytics using Apache Spark with collaborative notebooks and SQL semantics.</p>
+        <ul>
+          <li>Data engineering & ML with Spark</li>
+          <li>Delta Lake ACID tables</li>
+          <li>Notebook‑driven exploration + dashboards</li>
+        </ul>
+      </div>
+      <div class="tip">Leverage existing Spark/Databricks skills to build pipelines and analytics over data in ADLS/Fabric.</div>
+    </section>
+
+    <section id="stream" class="card grid grid-2" style="margin-top:16px">
+      <div>
+        <h2>Azure Stream Analytics (Real‑time SQL)</h2>
+        <p>Define SQL‑like queries over streaming inputs (Event Hubs, IoT Hub), transform in real time, and write to outputs (Power BI, ADLS, Databases).</p>
+        <ul>
+          <li>Sliding/tumbling windows, aggregates</li>
+          <li>Temporal joins and anomaly detection</li>
+        </ul>
+      </div>
+      <div class="tip">Use for live dashboards, alerting, or feeding real‑time layers of a lakehouse.</div>
+    </section>
+
+    <section id="adx" class="card grid grid-2" style="margin-top:16px">
+      <div>
+        <h2>Azure Data Explorer (ADX)</h2>
+        <p>Fast, fully‑managed analytics for logs/telemetry/time‑series using the <b>Kusto Query Language (KQL)</b>.</p>
+        <ul>
+          <li>Ad‑hoc exploration at scale</li>
+          <li>Great for observability and IoT analytics</li>
+        </ul>
+      </div>
+      <div class="note">Choose ADX for high‑volume, time‑stamped data requiring sub‑second interactive queries.</div>
+    </section>
+
+    <section id="purview" class="card grid grid-2" style="margin-top:16px">
+      <div>
+        <h2>Microsoft Purview (Governance)</h2>
+        <p>Enterprise data governance and discovery. Catalog assets, track lineage, define policies, and classify sensitive data across services.</p>
+        <ul>
+          <li>Build a searchable data map</li>
+          <li>Lineage across pipelines and stores</li>
+          <li>Compliance & access policies</li>
+        </ul>
+      </div>
+      <div class="tip">Governance ensures trusted, compliant analytics across your data estate.</div>
+    </section>
+
+    <section id="selector" class="card" style="margin-top:16px">
+      <h2>Quick Service Selector</h2>
+      <p class="muted">Pick your workload characteristics to get a suggestion.</p>
+      <div class="selector" id="selector">
+        <label class="sel"><input type="radio" name="work" value="oltp" checked> Transactional (OLTP)</label>
+        <label class="sel"><input type="radio" name="work" value="analytics"> Analytical (batch/lakehouse/warehouse)</label>
+        <label class="sel"><input type="radio" name="work" value="stream"> Real‑time streams</label>
+        <label class="sel"><input type="radio" name="model" value="rel" checked> Relational schema</label>
+        <label class="sel"><input type="radio" name="model" value="nosql"> Flexible/NoSQL</label>
+        <label class="sel"><input type="radio" name="scale" value="global"> Global distribution needed</label>
+      </div>
+      <div id="selResult" class="result" style="margin-top:10px">Suggestion will appear here…</div>
+      <div style="margin-top:8px"><button class="btn secondary" id="resetSel">Reset choices</button></div>
+    </section>
+
+    <section id="quiz" class="card" style="margin-top:16px">
+      <h2>Self‑Check • 15 MCQs</h2>
+      <p class="muted">Answer all questions, then submit. Explanations appear after grading.</p>
+      <div id="quizBody" class="quiz"></div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
+        <button class="btn" id="grade">Grade Quiz</button>
+        <button class="btn secondary" id="reset">Reset</button>
+        <span id="score" class="muted">Score: —</span>
+      </div>
+    </section>
+
+    <footer class="muted">Plain HTML • CSS • JS. Tutorial first; subtle interactivity second.</footer>
+  </main>
+</div>
+
+<script>
+  // TOC highlight
+  const links=[...document.querySelectorAll('.toc a')];
+  const ids=links.map(a=>a.getAttribute('href'));
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+e.target.id)); } });
+  },{root:null,rootMargin:'-40% 0px -55% 0px',threshold:0});
+  ids.forEach(id=>{const el=document.querySelector(id); if(el) obs.observe(el)});
+
+  // Quick Service Selector logic
+  const res=document.getElementById('selResult');
+  const update=()=>{
+    const work=document.querySelector('input[name="work"]:checked').value;
+    const model=document.querySelector('input[name="model"]:checked').value;
+    const global=document.querySelector('input[name="scale"]:checked');
+    let pick='';
+    if(work==='stream'){ pick='Azure Stream Analytics for real‑time SQL over streams; store in ADLS/Fabric for analytics.'; }
+    else if(work==='analytics'){
+      if(model==='rel'){ pick='Microsoft Fabric (Warehouse) or Azure Synapse/Fabric Lakehouse + SQL for analytics; use ADF/Databricks for pipelines.'; }
+      else { pick='Microsoft Fabric Lakehouse or Azure Databricks (Delta Lake) over ADLS; orchestrate with ADF.'; }
+    } else { // OLTP
+      if(model==='rel') { pick='Azure SQL Database for cloud‑native OLTP; Managed Instance for near lift‑and‑shift; SQL on VM for full control.'; }
+      else { pick='Azure Cosmos DB (Core/SQL or Mongo API) for flexible NoSQL OLTP at scale.'; }
+    }
+    if(global && global.value==='global') pick += ' If global distribution is required, prefer Azure Cosmos DB or geo‑replicated Azure SQL.';
+    res.textContent = 'Suggested: ' + pick;
+  };
+  document.getElementById('selector').addEventListener('change',update);
+  document.getElementById('resetSel').onclick=()=>{ document.querySelector('input[name="work"][value="oltp"]').checked=true; document.querySelector('input[name="model"][value="rel"]').checked=true; const g=document.querySelector('input[name="scale"]:checked'); if(g) g.checked=false; update(); };
+  update();
+
+  // MCQs
+  const qs=[
+    {q:'1) Which Azure SQL option gives full OS/SQL control but highest admin overhead?',opts:['Azure SQL Database','SQL Managed Instance','SQL Server on Azure VM','Azure Synapse'],a:2,why:'IaaS VM provides full control and responsibility.'},
+    {q:'2) Best fit for cloud‑native OLTP with minimal ops?',opts:['SQL on VM','Azure SQL Database','Managed Instance','Azure Databricks'],a:1,why:'Azure SQL Database is fully managed PaaS.'},
+    {q:'3) Need high SQL Server compatibility (Agent, cross‑DB)?',opts:['Azure SQL DB','Managed Instance','Cosmos DB','ADLS'],a:1,why:'Managed Instance targets near lift‑and‑shift.'},
+    {q:'4) Which service offers document, key‑value, column‑family, and graph options?',opts:['Azure SQL','Cosmos DB','Azure Storage Tables','PostgreSQL'],a:1,why:'Cosmos DB supports multiple APIs/models.'},
+    {q:'5) Turn Blob storage into a lake for analytics by…',opts:['Enabling Hierarchical Namespace','Adding SQL Agent','Using SMB shares','Switching to Premium SSD'],a:0,why:'Hierarchical namespace = ADLS Gen2.'},
+    {q:'6) Pipelines/ETL orchestration across many connectors is…',opts:['Azure Databricks','Azure Stream Analytics','Azure Data Factory','Microsoft Purview'],a:2,why:'ADF orchestrates ETL/ELT.'},
+    {q:'7) Unified SaaS analytics on OneLake is…',opts:['Azure Synapse','Microsoft Fabric','Azure Databricks','Azure SQL'],a:1,why:'Fabric provides OneLake + lakehouse/warehouse/BI.'},
+    {q:'8) Notebook‑based Spark analytics with Delta Lake?',opts:['Azure Databricks','Azure Stream Analytics','Azure Data Explorer','Managed Instance'],a:0,why:'Databricks = Spark + notebooks + Delta.'},
+    {q:'9) Real‑time SQL over streams (Event Hubs/IoT Hub) to Power BI?',opts:['ADF','ASA (Stream Analytics)','ADX','Cosmos DB'],a:1,why:'ASA processes streaming data with SQL‑like language.'},
+    {q:'10) Fast ad‑hoc queries over telemetry/logs using KQL?',opts:['Azure SQL','Cosmos DB','Azure Data Explorer','Fabric Warehouse'],a:2,why:'ADX (Kusto) is optimized for time‑series/logs.'},
+    {q:'11) Enterprise data catalog, lineage, governance?',opts:['Purview','ADF','ASA','ADLS'],a:0,why:'Purview provides governance & data map.'},
+    {q:'12) You need a flexible schema, global writes, low latency at planet scale.',opts:['Azure SQL DB','Managed Instance','Cosmos DB','PostgreSQL'],a:2,why:'Cosmos DB provides multi‑region writes + NoSQL.'},
+    {q:'13) LAMP stack app needs a managed relational DB on Azure.',opts:['Azure Database for MySQL','Cosmos DB','ADX','Fabric'],a:0,why:'MySQL is common in LAMP; Azure offers it as PaaS.'},
+    {q:'14) You want Oracle‑like compatibility in an open‑source engine on Azure.',opts:['MariaDB','MySQL','PostgreSQL','Cosmos DB'],a:0,why:'MariaDB includes Oracle‑compatibility features.'},
+    {q:'15) IoT device metrics (timestamped) require sub‑second exploration at scale.',opts:['Azure SQL DB','ADX','Stream Analytics only','Fabric alone'],a:1,why:'ADX excels at time‑series/log telemetry analytics.'}
+  ];
+  const quiz=document.getElementById('quizBody');
+  qs.forEach((k,idx)=>{
+    const div=document.createElement('div');div.className='q';
+    div.innerHTML=`<h3>${k.q}</h3>`+
+      k.opts.map((o,i)=>`<label class="opt"><input type="radio" name="q${idx}" value="${i}"> <span>${o}</span></label>`).join('')+
+      `<div class="muted" data-why style="display:none;margin-top:6px"></div>`;
+    quiz.appendChild(div);
+  });
+  const scoreEl=document.getElementById('score');
+  document.getElementById('grade').onclick=()=>{
+    let score=0;
+    document.querySelectorAll('.quiz .q').forEach((qDiv,qi)=>{
+      const chosen=qDiv.querySelector('input[type=radio]:checked');
+      const why=qDiv.querySelector('[data-why]');
+      qDiv.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','wrong'));
+      if(!chosen){why.style.display='block';why.textContent='Please choose an option.';return}
+      const val=Number(chosen.value);
+      const ok = val===qs[qi].a;
+      chosen.closest('.opt').classList.add(ok?'correct':'wrong');
+      why.style.display='block';
+      why.textContent = (ok? '✅ Correct: ':'❌ Explanation: ')+qs[qi].why;
+      if(ok) score++;
+    });
+    scoreEl.textContent=`Score: ${score}/${qs.length}`;
+    localStorage.setItem('dp900_identify_services_score',score);
+  };
+  document.getElementById('reset').onclick=()=>{
+    document.querySelectorAll('.quiz input[type=radio]').forEach(i=>i.checked=false);
+    document.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','wrong'));
+    document.querySelectorAll('[data-why]').forEach(e=>{e.style.display='none';e.textContent=''});
+    scoreEl.textContent='Score: —';
+    localStorage.removeItem('dp900_identify_services_score');
+  };
+  const prev=localStorage.getItem('dp900_identify_services_score');
+  if(prev) scoreEl.textContent=`Score: ${prev}/${qs.length}`;
+</script>
+</body>
+</html>

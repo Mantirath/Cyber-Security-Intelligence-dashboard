@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenCTI - Reports</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>OpenCTI</span>
+            </div>
+            <span class="dashboard-label">REPORTS</span>
+        </div>
+        <div class="header-center">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search reports, analytics, summaries...">
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </button>
+            <button class="icon-btn">
+                <i class="fas fa-cog"></i>
+            </button>
+            <button class="icon-btn">
+                <i class="fas fa-user"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="nav-section">
+                <div class="nav-item" onclick="navigateTo('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('activities')">
+                    <i class="fas fa-bolt"></i>
+                    <span>Activities</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('analysis')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analysis</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('events')">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Events</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('investigations')">
+                    <i class="fas fa-search"></i>
+                    <span>Investigations</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('threats')">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Threats</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('observables')">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Observables</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('knowledge')">
+                    <i class="fas fa-book"></i>
+                    <span>Knowledge</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('entities')">
+                    <i class="fas fa-cube"></i>
+                    <span>Entities</span>
+                </div>
+                <div class="nav-item active" onclick="navigateTo('reports')">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('arsenal')">
+                    <i class="fas fa-database"></i>
+                    <span>Arsenal</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('data')">
+                    <i class="fas fa-folder"></i>
+                    <span>Data</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="reports-header">
+                <h1>Report Generation Center</h1>
+                <p>Automated and custom threat intelligence reports</p>
+            </div>
+
+            <div class="reports-grid">
+                <!-- Report Templates -->
+                <div class="report-card large-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-file-contract"></i> REPORT TEMPLATES</h3>
+                        <button class="btn-primary">
+                            <i class="fas fa-plus"></i> Create Report
+                        </button>
+                    </div>
+                    <div class="templates-list">
+                        <div class="template-item">
+                            <div class="template-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="template-content">
+                                <div class="template-title">Threat Summary Report</div>
+                                <div class="template-meta">Weekly | PDF</div>
+                            </div>
+                        </div>
+                        <div class="template-item">
+                            <div class="template-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="template-content">
+                                <div class="template-title">Incident Response Report</div>
+                                <div class="template-meta">On-demand | DOCX</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Report Stats -->
+                <div class="report-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-line"></i> REPORT STATS</h3>
+                    </div>
+                    <canvas id="reportStatsChart"></canvas>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="report-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-bolt"></i> QUICK ACTIONS</h3>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="action-btn">
+                            <i class="fas fa-download"></i>
+                            <span>Generate Report</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-share"></i>
+                            <span>Share Report</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-history"></i>
+                            <span>View History</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

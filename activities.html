@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenCTI - Activities</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>OpenCTI</span>
+            </div>
+            <span class="dashboard-label">ACTIVITIES</span>
+        </div>
+        <div class="header-center">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search activities, logs, events...">
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </button>
+            <button class="icon-btn">
+                <i class="fas fa-cog"></i>
+            </button>
+            <button class="icon-btn">
+                <i class="fas fa-user"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="nav-section">
+                <div class="nav-item" onclick="navigateTo('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item active" onclick="navigateTo('activities')">
+                    <i class="fas fa-bolt"></i>
+                    <span>Activities</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('analysis')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analysis</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('events')">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Events</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('investigations')">
+                    <i class="fas fa-search"></i>
+                    <span>Investigations</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('threats')">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Threats</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('observables')">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Observables</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('knowledge')">
+                    <i class="fas fa-book"></i>
+                    <span>Knowledge</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('entities')">
+                    <i class="fas fa-cube"></i>
+                    <span>Entities</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('reports')">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('arsenal')">
+                    <i class="fas fa-database"></i>
+                    <span>Arsenal</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('data')">
+                    <i class="fas fa-folder"></i>
+                    <span>Data</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="activities-header">
+                <h1>Activity Monitoring Center</h1>
+                <p>Real-time activity logs and system monitoring</p>
+            </div>
+
+            <div class="activities-toolbar">
+                <button class="btn-primary" onclick="startRealTimeMonitoring()">
+                    <i class="fas fa-play"></i> Start Monitoring
+                </button>
+                <button class="btn-secondary" onclick="pauseLogs()">
+                    <i class="fas fa-pause"></i> Pause Logs
+                </button>
+                <button class="btn-success" onclick="exportActivityLogs()">
+                    <i class="fas fa-download"></i> Export Logs
+                </button>
+                <button class="btn-info" onclick="configureLogSources()">
+                    <i class="fas fa-cog"></i> Configure Sources
+                </button>
+                <div class="filter-controls">
+                    <select id="activity-filter" onchange="filterActivities()">
+                        <option value="all">All Activities</option>
+                        <option value="user">User Actions</option>
+                        <option value="system">System Events</option>
+                        <option value="threat">Threat Events</option>
+                        <option value="network">Network Activity</option>
+                    </select>
+                    <select id="time-filter" onchange="filterActivities()">
+                        <option value="all">All Time</option>
+                        <option value="1h">Last Hour</option>
+                        <option value="24h">Last 24 Hours</option>
+                        <option value="7d">Last 7 Days</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="activities-grid">
+                <!-- Activity Feed -->
+                <div class="activity-card large-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-rss"></i> LIVE ACTIVITY FEED</h3>
+                        <div class="feed-controls">
+                            <button class="btn-primary" onclick="refreshActivities()">
+                                <i class="fas fa-sync"></i> Refresh
+                            </button>
+                            <button class="btn-secondary" onclick="clearActivities()">
+                                <i class="fas fa-trash"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                    <div class="activity-feed" id="activity-feed">
+                        <div class="activity-item user" data-type="user" data-time="now">
+                            <div class="activity-icon user">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Administrator login from 192.168.1.100</div>
+                                <div class="activity-details">User: admin@company.com | Location: HQ Office</div>
+                                <div class="activity-time">just now</div>
+                            </div>
+                            <div class="activity-status success">✓</div>
+                        </div>
+                        <div class="activity-item system" data-type="system" data-time="recent">
+                            <div class="activity-icon system">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Security patch KB5012345 deployed</div>
+                                <div class="activity-details">Affected: 1,247 systems | Success: 1,245 | Failed: 2</div>
+                                <div class="activity-time">2 minutes ago</div>
+                            </div>
+                            <div class="activity-status warning">!</div>
+                        </div>
+                        <div class="activity-item threat" data-type="threat" data-time="recent">
+                            <div class="activity-icon threat">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Malware detected: Trojan.Generic</div>
+                                <div class="activity-details">File: suspicious.exe | Location: C:\Users\Downloads | Action: Quarantined</div>
+                                <div class="activity-time">5 minutes ago</div>
+                            </div>
+                            <div class="activity-status danger">⚠</div>
+                        </div>
+                        <div class="activity-item network" data-type="network" data-time="recent">
+                            <div class="activity-icon network">
+                                <i class="fas fa-network-wired"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Unusual outbound connection blocked</div>
+                                <div class="activity-details">Destination: 185.234.123.45 | Port: 443 | Protocol: HTTPS</div>
+                                <div class="activity-time">8 minutes ago</div>
+                            </div>
+                            <div class="activity-status danger">✗</div>
+                        </div>
+                        <div class="activity-item user" data-type="user" data-time="recent">
+                            <div class="activity-icon user">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Failed login attempt detected</div>
+                                <div class="activity-details">User: john.doe@company.com | IP: 203.0.113.45 | Attempts: 3</div>
+                                <div class="activity-time">12 minutes ago</div>
+                            </div>
+                            <div class="activity-status danger">⚠</div>
+                        </div>
+                        <div class="activity-item system" data-type="system" data-time="recent">
+                            <div class="activity-icon system">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Database backup completed</div>
+                                <div class="activity-details">Size: 2.4GB | Duration: 45 minutes | Status: Success</div>
+                                <div class="activity-time">15 minutes ago</div>
+                            </div>
+                            <div class="activity-status success">✓</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Stats -->
+                <div class="activity-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-bar"></i> ACTIVITY STATS</h3>
+                        <div class="stats-period">
+                            <select id="stats-period" onchange="updateActivityStats()">
+                                <option value="1h">Last Hour</option>
+                                <option value="24h" selected>Last 24 Hours</option>
+                                <option value="7d">Last 7 Days</option>
+                            </select>
+                        </div>
+                    </div>
+                    <canvas id="activityStatsChart"></canvas>
+                    <div class="stats-summary">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Events:</span>
+                            <span class="stat-value" id="total-events">1,247</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Critical Events:</span>
+                            <span class="stat-value critical" id="critical-events">23</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Success Rate:</span>
+                            <span class="stat-value success" id="success-rate">98.7%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monitoring Status -->
+                <div class="activity-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-eye"></i> MONITORING STATUS</h3>
+                    </div>
+                    <div class="monitoring-status">
+                        <div class="status-item">
+                            <div class="status-indicator active"></div>
+                            <div class="status-info">
+                                <div class="status-name">Real-time Monitoring</div>
+                                <div class="status-detail">Active - Processing 1.2K events/min</div>
+                            </div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-indicator active"></div>
+                            <div class="status-info">
+                                <div class="status-name">Log Collection</div>
+                                <div class="status-detail">Active - 15 sources connected</div>
+                            </div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-indicator warning"></div>
+                            <div class="status-info">
+                                <div class="status-name">Alert Engine</div>
+                                <div class="status-detail">Warning - High volume detected</div>
+                            </div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-indicator active"></div>
+                            <div class="status-info">
+                                <div class="status-name">Data Retention</div>
+                                <div class="status-detail">Active - 90 days retention</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="activity-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-bolt"></i> QUICK ACTIONS</h3>
+                    </div>
+                    <div class="quick-actions-grid">
+                        <button class="action-btn" onclick="startMonitoring()">
+                            <i class="fas fa-play"></i>
+                            <span>Start Monitoring</span>
+                        </button>
+                        <button class="action-btn" onclick="pauseLogs()">
+                            <i class="fas fa-pause"></i>
+                            <span>Pause Logs</span>
+                        </button>
+                        <button class="action-btn" onclick="exportLogs()">
+                            <i class="fas fa-download"></i>
+                            <span>Export Logs</span>
+                        </button>
+                        <button class="action-btn" onclick="configureAlerts()">
+                            <i class="fas fa-bell"></i>
+                            <span>Configure Alerts</span>
+                        </button>
+                        <button class="action-btn" onclick="viewReports()">
+                            <i class="fas fa-chart-line"></i>
+                            <span>View Reports</span>
+                        </button>
+                        <button class="action-btn" onclick="manageSources()">
+                            <i class="fas fa-cog"></i>
+                            <span>Manage Sources</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

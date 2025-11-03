@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenCTI - Threat Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>OpenCTI</span>
+            </div>
+            <span class="dashboard-label">THREATS</span>
+        </div>
+        <div class="header-center">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search threats, actors, campaigns...">
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </button>
+            <button class="icon-btn">
+                <i class="fas fa-cog"></i>
+            </button>
+            <button class="icon-btn">
+                <i class="fas fa-user"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="nav-section">
+                <div class="nav-item" onclick="navigateTo('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('activities')">
+                    <i class="fas fa-bolt"></i>
+                    <span>Activities</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('analysis')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analysis</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('events')">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Events</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('investigations')">
+                    <i class="fas fa-search"></i>
+                    <span>Investigations</span>
+                </div>
+                <div class="nav-item active" onclick="navigateTo('threats')">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Threats</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('observables')">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Observables</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('knowledge')">
+                    <i class="fas fa-book"></i>
+                    <span>Knowledge</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('entities')">
+                    <i class="fas fa-cube"></i>
+                    <span>Entities</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('reports')">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('arsenal')">
+                    <i class="fas fa-database"></i>
+                    <span>Arsenal</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('data')">
+                    <i class="fas fa-folder"></i>
+                    <span>Data</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="threats-header">
+                <h1>Threat Management Center</h1>
+                <p>Monitor, analyze, and respond to cyber threats in real-time</p>
+            </div>
+
+            <div class="threats-toolbar">
+                <button class="btn-primary" onclick="addNewThreat()">
+                    <i class="fas fa-plus"></i> Add New Threat
+                </button>
+                <div class="threat-filters">
+                    <select id="severity-filter" onchange="filterThreats()">
+                        <option value="all">All Severities</option>
+                        <option value="critical">Critical</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                    <select id="status-filter" onchange="filterThreats()">
+                        <option value="all">All Statuses</option>
+                        <option value="active">Active</option>
+                        <option value="monitoring">Monitoring</option>
+                        <option value="contained">Contained</option>
+                        <option value="blocked">Blocked</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="threats-grid">
+                <!-- Active Threats -->
+                <div class="threat-card priority-critical" data-severity="critical" data-status="active" onclick="showThreatDetails(this)">
+                    <div class="threat-header">
+                        <div class="threat-title">
+                            <i class="fas fa-skull-crossbones"></i>
+                            <h3>Ransomware Campaign</h3>
+                        </div>
+                        <div class="threat-severity critical">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>CRITICAL</span>
+                        </div>
+                    </div>
+                    <div class="threat-details">
+                        <div class="threat-info">
+                            <span><strong>Target:</strong> Healthcare Sector</span>
+                            <span><strong>Status:</strong> Active</span>
+                            <span><strong>Last Seen:</strong> 2 min ago</span>
+                            <span><strong>Description:</strong> Encrypting patient records and demanding ransom</span>
+                            <span><strong>Affected Systems:</strong> 150 servers, 50 workstations</span>
+                            <span><strong>Indicators:</strong> SHA256: a1b2c3d4..., IP: 192.168.1.100</span>
+                        </div>
+                        <div class="threat-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill critical" style="width: 85%"></div>
+                            </div>
+                            <span>85% Complete</span>
+                        </div>
+                    </div>
+                    <div class="threat-actions">
+                        <button class="btn-danger" onclick="blockThreat(this)">
+                            <i class="fas fa-shield-alt"></i> Block
+                        </button>
+                        <button class="btn-warning" onclick="investigateThreat(this)">
+                            <i class="fas fa-search"></i> Investigate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- APT Activity -->
+                <div class="threat-card priority-high" data-severity="high" data-status="monitoring" onclick="showThreatDetails(this)">
+                    <div class="threat-header">
+                        <div class="threat-title">
+                            <i class="fas fa-user-secret"></i>
+                            <h3>APT29 Activity</h3>
+                        </div>
+                        <div class="threat-severity high">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>HIGH</span>
+                        </div>
+                    </div>
+                    <div class="threat-details">
+                        <div class="threat-info">
+                            <span><strong>Target:</strong> Government Networks</span>
+                            <span><strong>Status:</strong> Monitoring</span>
+                            <span><strong>Last Seen:</strong> 15 min ago</span>
+                            <span><strong>Description:</strong> Advanced persistent threat targeting classified data</span>
+                            <span><strong>Affected Systems:</strong> 25 government servers</span>
+                            <span><strong>Indicators:</strong> Domain: apt29-cc.com, C2: 10.0.0.50</span>
+                        </div>
+                        <div class="threat-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill high" style="width: 60%"></div>
+                            </div>
+                            <span>60% Complete</span>
+                        </div>
+                    </div>
+                    <div class="threat-actions">
+                        <button class="btn-warning" onclick="monitorThreat(this)">
+                            <i class="fas fa-eye"></i> Monitor
+                        </button>
+                        <button class="btn-info" onclick="analyzeThreat(this)">
+                            <i class="fas fa-chart-line"></i> Analyze
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Phishing Campaign -->
+                <div class="threat-card priority-medium" data-severity="medium" data-status="contained" onclick="showThreatDetails(this)">
+                    <div class="threat-header">
+                        <div class="threat-title">
+                            <i class="fas fa-fish"></i>
+                            <h3>Phishing Campaign</h3>
+                        </div>
+                        <div class="threat-severity medium">
+                            <i class="fas fa-info-circle"></i>
+                            <span>MEDIUM</span>
+                        </div>
+                    </div>
+                    <div class="threat-details">
+                        <div class="threat-info">
+                            <span><strong>Target:</strong> Financial Institutions</span>
+                            <span><strong>Status:</strong> Contained</span>
+                            <span><strong>Last Seen:</strong> 1 hour ago</span>
+                            <span><strong>Description:</strong> Email-based phishing targeting bank credentials</span>
+                            <span><strong>Affected Systems:</strong> 500 email accounts compromised</span>
+                            <span><strong>Indicators:</strong> URL: fake-bank-login.com, Email: support@fakebank.com</span>
+                        </div>
+                        <div class="threat-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill medium" style="width: 30%"></div>
+                            </div>
+                            <span>30% Complete</span>
+                        </div>
+                    </div>
+                    <div class="threat-actions">
+                        <button class="btn-success" onclick="resolveThreat(this)">
+                            <i class="fas fa-check"></i> Resolved
+                        </button>
+                        <button class="btn-info" onclick="reportThreat(this)">
+                            <i class="fas fa-file-alt"></i> Report
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Data Breach -->
+                <div class="threat-card priority-high" data-severity="high" data-status="active" onclick="showThreatDetails(this)">
+                    <div class="threat-header">
+                        <div class="threat-title">
+                            <i class="fas fa-database"></i>
+                            <h3>Data Breach</h3>
+                        </div>
+                        <div class="threat-severity high">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>HIGH</span>
+                        </div>
+                    </div>
+                    <div class="threat-details">
+                        <div class="threat-info">
+                            <span><strong>Target:</strong> E-commerce Platform</span>
+                            <span><strong>Status:</strong> Active</span>
+                            <span><strong>Last Seen:</strong> 5 min ago</span>
+                            <span><strong>Description:</strong> Unauthorized access to customer payment data</span>
+                            <span><strong>Affected Systems:</strong> 200,000 customer records</span>
+                            <span><strong>Indicators:</strong> SQL Injection, IP: 203.0.113.1</span>
+                        </div>
+                        <div class="threat-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill high" style="width: 75%"></div>
+                            </div>
+                            <span>75% Complete</span>
+                        </div>
+                    </div>
+                    <div class="threat-actions">
+                        <button class="btn-danger" onclick="blockThreat(this)">
+                            <i class="fas fa-shield-alt"></i> Block
+                        </button>
+                        <button class="btn-warning" onclick="investigateThreat(this)">
+                            <i class="fas fa-search"></i> Investigate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Zero-day Exploit -->
+                <div class="threat-card priority-critical" data-severity="critical" data-status="active" onclick="showThreatDetails(this)">
+                    <div class="threat-header">
+                        <div class="threat-title">
+                            <i class="fas fa-bug"></i>
+                            <h3>Zero-day Exploit</h3>
+                        </div>
+                        <div class="threat-severity critical">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>CRITICAL</span>
+                        </div>
+                    </div>
+                    <div class="threat-details">
+                        <div class="threat-info">
+                            <span><strong>Target:</strong> Web Browsers</span>
+                            <span><strong>Status:</strong> Active</span>
+                            <span><strong>Last Seen:</strong> 1 min ago</span>
+                            <span><strong>Description:</strong> Unpatched vulnerability in browser rendering engine</span>
+                            <span><strong>Affected Systems:</strong> 1M+ users worldwide</span>
+                            <span><strong>Indicators:</strong> CVE-2024-XXXX, JS payload</span>
+                        </div>
+                        <div class="threat-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill critical" style="width: 90%"></div>
+                            </div>
+                            <span>90% Complete</span>
+                        </div>
+                    </div>
+                    <div class="threat-actions">
+                        <button class="btn-danger" onclick="blockThreat(this)">
+                            <i class="fas fa-shield-alt"></i> Block
+                        </button>
+                        <button class="btn-warning" onclick="investigateThreat(this)">
+                            <i class="fas fa-search"></i> Investigate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Insider Threat -->
+                <div class="threat-card priority-medium" data-severity="medium" data-status="monitoring" onclick="showThreatDetails(this)">
+                    <div class="threat-header">
+                        <div class="threat-title">
+                            <i class="fas fa-user-times"></i>
+                            <h3>Insider Threat</h3>
+                        </div>
+                        <div class="threat-severity medium">
+                            <i class="fas fa-info-circle"></i>
+                            <span>MEDIUM</span>
+                        </div>
+                    </div>
+                    <div class="threat-details">
+                        <div class="threat-info">
+                            <span><strong>Target:</strong> Internal Network</span>
+                            <span><strong>Status:</strong> Monitoring</span>
+                            <span><strong>Last Seen:</strong> 30 min ago</span>
+                            <span><strong>Description:</strong> Suspicious data exfiltration by authorized user</span>
+                            <span><strong>Affected Systems:</strong> File server, 50GB data transferred</span>
+                            <span><strong>Indicators:</strong> User: employee@company.com, Unusual access patterns</span>
+                        </div>
+                        <div class="threat-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill medium" style="width: 45%"></div>
+                            </div>
+                            <span>45% Complete</span>
+                        </div>
+                    </div>
+                    <div class="threat-actions">
+                        <button class="btn-warning" onclick="monitorThreat(this)">
+                            <i class="fas fa-eye"></i> Monitor
+                        </button>
+                        <button class="btn-info" onclick="analyzeThreat(this)">
+                            <i class="fas fa-chart-line"></i> Analyze
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Supply Chain Attack -->
+                <div class="threat-card priority-high" data-severity="high" data-status="active" onclick="showThreatDetails(this)">
+                    <div class="threat-header">
+                        <div class="threat-title">
+                            <i class="fas fa-link"></i>
+                            <h3>Supply Chain Attack</h3>
+                        </div>
+                        <div class="threat-severity high">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>HIGH</span>
+                        </div>
+                    </div>
+                    <div class="threat-details">
+                        <div class="threat-info">
+                            <span><strong>Target:</strong> Software Vendors</span>
+                            <span><strong>Status:</strong> Active</span>
+                            <span><strong>Last Seen:</strong> 10 min ago</span>
+                            <span><strong>Description:</strong> Compromised third-party library distribution</span>
+                            <span><strong>Affected Systems:</strong> 1000+ downstream applications</span>
+                            <span><strong>Indicators:</strong> Malicious package: badlib-1.0.0.tgz</span>
+                        </div>
+                        <div class="threat-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill high" style="width: 70%"></div>
+                            </div>
+                            <span>70% Complete</span>
+                        </div>
+                    </div>
+                    <div class="threat-actions">
+                        <button class="btn-danger" onclick="blockThreat(this)">
+                            <i class="fas fa-shield-alt"></i> Block
+                        </button>
+                        <button class="btn-warning" onclick="investigateThreat(this)">
+                            <i class="fas fa-search"></i> Investigate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- IoT Botnet -->
+                <div class="threat-card priority-medium" data-severity="medium" data-status="contained" onclick="showThreatDetails(this)">
+                    <div class="threat-header">
+                        <div class="threat-title">
+                            <i class="fas fa-robot"></i>
+                            <h3>IoT Botnet</h3>
+                        </div>
+                        <div class="threat-severity medium">
+                            <i class="fas fa-info-circle"></i>
+                            <span>MEDIUM</span>
+                        </div>
+                    </div>
+                    <div class="threat-details">
+                        <div class="threat-info">
+                            <span><strong>Target:</strong> Smart Devices</span>
+                            <span><strong>Status:</strong> Contained</span>
+                            <span><strong>Last Seen:</strong> 2 hours ago</span>
+                            <span><strong>Description:</strong> DDoS-capable botnet of compromised IoT devices</span>
+                            <span><strong>Affected Systems:</strong> 50,000 smart cameras and routers</span>
+                            <span><strong>Indicators:</strong> C2: iot-botnet.net, Port: 23 (Telnet)</span>
+                        </div>
+                        <div class="threat-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill medium" style="width: 20%"></div>
+                            </div>
+                            <span>20% Complete</span>
+                        </div>
+                    </div>
+                    <div class="threat-actions">
+                        <button class="btn-success" onclick="resolveThreat(this)">
+                            <i class="fas fa-check"></i> Resolved
+                        </button>
+                        <button class="btn-info" onclick="reportThreat(this)">
+                            <i class="fas fa-file-alt"></i> Report
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Threat Timeline -->
+                <div class="threat-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-clock"></i> THREAT TIMELINE</h3>
+                        <button class="btn-secondary">
+                            <i class="fas fa-filter"></i> Filter
+                        </button>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker critical"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">New zero-day exploit detected</div>
+                                <div class="timeline-time">14:32:15</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker high"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">Suspicious domain registered</div>
+                                <div class="timeline-time">14:28:42</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker medium"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">Malware signature updated</div>
+                                <div class="timeline-time">14:25:18</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker low"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">Threat intelligence feed updated</div>
+                                <div class="timeline-time">14:20:05</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Threat Statistics -->
+                <div class="threat-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-bar"></i> THREAT STATISTICS</h3>
+                        <select class="time-selector">
+                            <option value="1h">1 Hour</option>
+                            <option value="24h" selected>24 Hours</option>
+                            <option value="7d">7 Days</option>
+                        </select>
+                    </div>
+                    <canvas id="threatStatsChart"></canvas>
+                </div>
+
+                <!-- Mitigation Center -->
+                <div class="threat-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-shield-alt"></i> MITIGATION CENTER</h3>
+                        <div class="mitigation-status active">
+                            <i class="fas fa-check-circle"></i>
+                            <span>ACTIVE</span>
+                        </div>
+                    </div>
+                    <div class="mitigation-controls">
+                        <button class="control-btn active">
+                            <i class="fas fa-firewall"></i>
+                            <span>Firewall</span>
+                        </button>
+                        <button class="control-btn active">
+                            <i class="fas fa-virus-slash"></i>
+                            <span>Antivirus</span>
+                        </button>
+                        <button class="control-btn">
+                            <i class="fas fa-search"></i>
+                            <span>IDS/IPS</span>
+                        </button>
+                        <button class="control-btn active">
+                            <i class="fas fa-user-shield"></i>
+                            <span>Endpoint Protection</span>
+                        </button>
+                    </div>
+                    <div class="mitigation-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Threats Blocked</span>
+                            <span class="metric-value">1,247</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">False Positives</span>
+                            <span class="metric-value">23</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">System Load</span>
+                            <span class="metric-value">67%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

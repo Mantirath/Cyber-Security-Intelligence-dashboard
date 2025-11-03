@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenCTI - Entity Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>OpenCTI</span>
+            </div>
+            <span class="dashboard-label">ENTITIES</span>
+        </div>
+        <div class="header-center">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search entities, relationships, attributes...">
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </button>
+            <button class="icon-btn">
+                <i class="fas fa-cog"></i>
+            </button>
+            <button class="icon-btn">
+                <i class="fas fa-user"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="nav-section">
+                <div class="nav-item" onclick="navigateTo('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('activities')">
+                    <i class="fas fa-bolt"></i>
+                    <span>Activities</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('analysis')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analysis</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('events')">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Events</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('investigations')">
+                    <i class="fas fa-search"></i>
+                    <span>Investigations</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('threats')">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Threats</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('observables')">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Observables</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('knowledge')">
+                    <i class="fas fa-book"></i>
+                    <span>Knowledge</span>
+                </div>
+                <div class="nav-item active" onclick="navigateTo('entities')">
+                    <i class="fas fa-cube"></i>
+                    <span>Entities</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('reports')">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('arsenal')">
+                    <i class="fas fa-database"></i>
+                    <span>Arsenal</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('data')">
+                    <i class="fas fa-folder"></i>
+                    <span>Data</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="entities-header">
+                <h1>Entity Management System</h1>
+                <p>Comprehensive entity tracking and relationship mapping</p>
+            </div>
+
+            <div class="entities-toolbar">
+                <button class="btn-primary">
+                    <i class="fas fa-plus"></i> New Entity
+                </button>
+                <button class="btn-secondary">
+                    <i class="fas fa-upload"></i> Import
+                </button>
+                <button class="btn-secondary">
+                    <i class="fas fa-download"></i> Export
+                </button>
+                <div class="view-toggle">
+                    <button class="toggle-btn active" onclick="switchView('graph')">
+                        <i class="fas fa-project-diagram"></i> Graph
+                    </button>
+                    <button class="toggle-btn" onclick="switchView('list')">
+                        <i class="fas fa-list"></i> List
+                    </button>
+                    <button class="toggle-btn" onclick="switchView('table')">
+                        <i class="fas fa-table"></i> Table
+                    </button>
+                </div>
+            </div>
+
+            <div class="entities-grid">
+                <!-- Entity Graph -->
+                <div class="entity-card large-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-project-diagram"></i> ENTITY RELATIONSHIP GRAPH</h3>
+                        <div class="graph-controls">
+                            <button class="btn-secondary">
+                                <i class="fas fa-expand"></i> Fullscreen
+                            </button>
+                            <button class="btn-secondary">
+                                <i class="fas fa-save"></i> Save View
+                            </button>
+                        </div>
+                    </div>
+                    <div class="entity-graph-container">
+                        <canvas id="entityGraph"></canvas>
+                    </div>
+                </div>
+
+                <!-- Entity Types -->
+                <div class="entity-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-cubes"></i> ENTITY TYPES</h3>
+                        <button class="btn-secondary">
+                            <i class="fas fa-filter"></i> Filter
+                        </button>
+                    </div>
+                    <div class="entity-types">
+                        <div class="entity-type">
+                            <div class="type-icon malware">
+                                <i class="fas fa-virus"></i>
+                            </div>
+                            <div class="type-info">
+                                <div class="type-name">Malware</div>
+                                <div class="type-count">12,847</div>
+                            </div>
+                            <div class="type-trend up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+127</span>
+                            </div>
+                        </div>
+                        <div class="entity-type">
+                            <div class="type-icon threat-actor">
+                                <i class="fas fa-user-secret"></i>
+                            </div>
+                            <div class="type-info">
+                                <div class="type-name">Threat Actors</div>
+                                <div class="type-count">3,421</div>
+                            </div>
+                            <div class="type-trend up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+23</span>
+                            </div>
+                        </div>
+                        <div class="entity-type">
+                            <div class="type-icon infrastructure">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div class="type-info">
+                                <div class="type-name">Infrastructure</div>
+                                <div class="type-count">8,934</div>
+                            </div>
+                            <div class="type-trend down">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>-12</span>
+                            </div>
+                        </div>
+                        <div class="entity-type">
+                            <div class="type-icon campaign">
+                                <i class="fas fa-crosshairs"></i>
+                            </div>
+                            <div class="type-info">
+                                <div class="type-name">Campaigns</div>
+                                <div class="type-count">1,567</div>
+                            </div>
+                            <div class="type-trend up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Entities -->
+                <div class="entity-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-clock"></i> RECENTLY ADDED</h3>
+                        <button class="btn-secondary">
+                            <i class="fas fa-list"></i> View All
+                        </button>
+                    </div>
+                    <div class="recent-entities">
+                        <div class="recent-entity">
+                            <div class="entity-avatar">
+                                <i class="fas fa-virus"></i>
+                            </div>
+                            <div class="entity-details">
+                                <div class="entity-name">Emotet v4.2</div>
+                                <div class="entity-type">Malware</div>
+                                <div class="entity-time">2 minutes ago</div>
+                            </div>
+                            <div class="entity-confidence">95%</div>
+                        </div>
+                        <div class="recent-entity">
+                            <div class="entity-avatar">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div class="entity-details">
+                                <div class="entity-name">C2 Server 45.67.89.123</div>
+                                <div class="entity-type">Infrastructure</div>
+                                <div class="entity-time">5 minutes ago</div>
+                            </div>
+                            <div class="entity-confidence">87%</div>
+                        </div>
+                        <div class="recent-entity">
+                            <div class="entity-avatar">
+                                <i class="fas fa-user-secret"></i>
+                            </div>
+                            <div class="entity-details">
+                                <div class="entity-name">APT29 (Cozy Bear)</div>
+                                <div class="entity-type">Threat Actor</div>
+                                <div class="entity-time">8 minutes ago</div>
+                            </div>
+                            <div class="entity-confidence">92%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Entity Analytics -->
+                <div class="entity-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-line"></i> ENTITY ANALYTICS</h3>
+                        <select class="time-selector">
+                            <option value="24h">24 Hours</option>
+                            <option value="7d" selected>7 Days</option>
+                            <option value="30d">30 Days</option>
+                        </select>
+                    </div>
+                    <canvas id="entityAnalyticsChart"></canvas>
+                </div>
+
+                <!-- Relationship Explorer -->
+                <div class="entity-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-sitemap"></i> RELATIONSHIP EXPLORER</h3>
+                        <button class="btn-secondary">
+                            <i class="fas fa-search"></i> Explore
+                        </button>
+                    </div>
+                    <div class="relationship-explorer">
+                        <div class="relationship-path">
+                            <div class="path-node">
+                                <div class="node-content">APT29</div>
+                                <div class="node-type">Threat Actor</div>
+                            </div>
+                            <div class="path-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="path-node">
+                                <div class="node-content">uses</div>
+                                <div class="node-type">Relationship</div>
+                            </div>
+                            <div class="path-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="path-node">
+                                <div class="node-content">Cobalt Strike</div>
+                                <div class="node-type">Malware</div>
+                            </div>
+                            <div class="path-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="path-node">
+                                <div class="node-content">targets</div>
+                                <div class="node-type">Relationship</div>
+                            </div>
+                            <div class="path-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <div class="path-node">
+                                <div class="node-content">gov.example.com</div>
+                                <div class="node-type">Domain</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

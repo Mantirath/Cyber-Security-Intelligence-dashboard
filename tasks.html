@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenCTI - Task Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>OpenCTI</span>
+            </div>
+            <span class="dashboard-label">TASK MANAGEMENT</span>
+        </div>
+        <div class="header-center">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search tasks, priorities, assignees...">
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">5</span>
+            </button>
+            <button class="icon-btn">
+                <i class="fas fa-cog"></i>
+            </button>
+            <button class="icon-btn">
+                <i class="fas fa-user"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="nav-section">
+                <div class="nav-item" onclick="navigateTo('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('tasks')">
+                    <i class="fas fa-tasks"></i>
+                    <span>Tasks</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('activities')">
+                    <i class="fas fa-bolt"></i>
+                    <span>Activities</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('analysis')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analysis</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('events')">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Events</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('investigations')">
+                    <i class="fas fa-search"></i>
+                    <span>Investigations</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('threats')">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Threats</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('observables')">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Observables</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('knowledge')">
+                    <i class="fas fa-book"></i>
+                    <span>Knowledge</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('entities')">
+                    <i class="fas fa-cube"></i>
+                    <span>Entities</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('reports')">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('arsenal')">
+                    <i class="fas fa-database"></i>
+                    <span>Arsenal</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('data')">
+                    <i class="fas fa-folder"></i>
+                    <span>Data</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="tasks-header">
+                <h1>Task Management Center</h1>
+                <p>Comprehensive task tracking with real-time intelligence updates</p>
+            </div>
+
+            <div class="tasks-toolbar">
+                <button class="btn-primary" onclick="createNewTask()">
+                    <i class="fas fa-plus"></i> New Task
+                </button>
+                <button class="btn-secondary" onclick="importTasks()">
+                    <i class="fas fa-upload"></i> Import
+                </button>
+                <button class="btn-success" onclick="exportTasks()">
+                    <i class="fas fa-download"></i> Export
+                </button>
+                <div class="task-filters">
+                    <select id="task-status-filter" onchange="filterTasks()">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+                    <select id="task-priority-filter" onchange="filterTasks()">
+                        <option value="all">All Priority</option>
+                        <option value="critical">Critical</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                    <select id="task-assignee-filter" onchange="filterTasks()">
+                        <option value="all">All Assignees</option>
+                        <option value="me">Assigned to Me</option>
+                        <option value="team">My Team</option>
+                        <option value="unassigned">Unassigned</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="tasks-grid">
+                <!-- Task Overview -->
+                <div class="task-card overview-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-pie"></i> TASK OVERVIEW</h3>
+                    </div>
+                    <canvas id="taskOverviewChart"></canvas>
+                    <div class="task-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Tasks:</span>
+                            <span class="stat-value" id="total-tasks">47</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Completed:</span>
+                            <span class="stat-value success" id="completed-tasks">32</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">In Progress:</span>
+                            <span class="stat-value warning" id="in-progress-tasks">12</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Overdue:</span>
+                            <span class="stat-value danger" id="overdue-tasks">3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Tasks -->
+                <div class="task-card tasks-list-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-list-check"></i> ACTIVE TASKS</h3>
+                        <div class="card-actions">
+                            <button class="btn-primary" onclick="refreshTasks()">
+                                <i class="fas fa-sync"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    <div class="tasks-list" id="active-tasks-list">
+                        <!-- Tasks will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Task Timeline -->
+                <div class="task-card timeline-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-clock"></i> TASK TIMELINE</h3>
+                    </div>
+                    <div class="task-timeline" id="task-timeline">
+                        <!-- Timeline will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Task Performance -->
+                <div class="task-card performance-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-line"></i> PERFORMANCE METRICS</h3>
+                    </div>
+                    <div class="performance-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Completion Rate</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill success" style="width: 68%"></div>
+                            </div>
+                            <span class="metric-value">68%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">On-Time Delivery</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill warning" style="width: 82%"></div>
+                            </div>
+                            <span class="metric-value">82%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Average Resolution</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill info" style="width: 75%"></div>
+                            </div>
+                            <span class="metric-value">4.2h</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="task-modal" class="modal-overlay" style="display: none;">
+        <div class="modal task-modal">
+            <div class="modal-header">
+                <h3 id="task-modal-title">Create New Task</h3>
+                <button class="modal-close" onclick="closeTaskModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="task-form">
+                    <div class="form-group">
+                        <label for="task-title">Title</label>
+                        <input type="text" id="task-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-description">Description</label>
+                        <textarea id="task-description" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="task-priority">Priority</label>
+                            <select id="task-priority">
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="critical">Critical</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-assignee">Assignee</label>
+                            <select id="task-assignee">
+                                <option value="me">Me</option>
+                                <option value="team-lead">Team Lead</option>
+                                <option value="analyst">Analyst</option>
+                                <option value="unassigned">Unassigned</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="task-due-date">Due Date</label>
+                            <input type="datetime-local" id="task-due-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="task-category">Category</label>
+                            <select id="task-category">
+                                <option value="threat-hunting">Threat Hunting</option>
+                                <option value="incident-response">Incident Response</option>
+                                <option value="vulnerability">Vulnerability Assessment</option>
+                                <option value="monitoring">Monitoring</option>
+                                <option value="analysis">Analysis</option>
+                                <option value="reporting">Reporting</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-tags">Tags</label>
+                        <input type="text" id="task-tags" placeholder="Comma-separated tags">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="closeTaskModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

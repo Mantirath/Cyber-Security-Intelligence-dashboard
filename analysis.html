@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenCTI - Threat Analysis</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>OpenCTI</span>
+            </div>
+            <span class="dashboard-label">ANALYSIS</span>
+        </div>
+        <div class="header-center">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search analysis, patterns, correlations...">
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </button>
+            <button class="icon-btn">
+                <i class="fas fa-cog"></i>
+            </button>
+            <button class="icon-btn">
+                <i class="fas fa-user"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="nav-section">
+                <div class="nav-item" onclick="navigateTo('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('activities')">
+                    <i class="fas fa-bolt"></i>
+                    <span>Activities</span>
+                </div>
+                <div class="nav-item active" onclick="navigateTo('analysis')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analysis</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('events')">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Events</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('investigations')">
+                    <i class="fas fa-search"></i>
+                    <span>Investigations</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('threats')">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Threats</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('observables')">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Observables</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('knowledge')">
+                    <i class="fas fa-book"></i>
+                    <span>Knowledge</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('entities')">
+                    <i class="fas fa-cube"></i>
+                    <span>Entities</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('reports')">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('arsenal')">
+                    <i class="fas fa-database"></i>
+                    <span>Arsenal</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('data')">
+                    <i class="fas fa-folder"></i>
+                    <span>Data</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="analysis-header">
+                <h1>Threat Analysis Engine</h1>
+                <p>Advanced correlation and pattern analysis of cyber threat intelligence</p>
+            </div>
+
+            <div class="analysis-toolbar">
+                <button class="btn-primary" onclick="runFullAnalysis()">
+                    <i class="fas fa-play"></i> Run Full Analysis
+                </button>
+                <button class="btn-secondary" onclick="scheduleAnalysis()">
+                    <i class="fas fa-calendar-plus"></i> Schedule Analysis
+                </button>
+                <button class="btn-success" onclick="exportAnalysis()">
+                    <i class="fas fa-download"></i> Export Results
+                </button>
+                <div class="analysis-controls">
+                    <select id="analysis-mode" onchange="changeAnalysisMode()">
+                        <option value="realtime">Real-time</option>
+                        <option value="batch">Batch Analysis</option>
+                        <option value="deep">Deep Analysis</option>
+                    </select>
+                    <div class="status-indicator" id="analysis-status">
+                        <i class="fas fa-circle"></i>
+                        <span>Ready</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analysis-grid">
+                <!-- Pattern Analysis -->
+                <div class="analysis-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-project-diagram"></i> PATTERN ANALYSIS</h3>
+                        <div class="card-actions">
+                            <button class="btn-primary" onclick="runPatternAnalysis()">
+                                <i class="fas fa-play"></i> Run Analysis
+                            </button>
+                            <button class="btn-secondary" onclick="configurePatterns()">
+                                <i class="fas fa-cog"></i> Configure
+                            </button>
+                        </div>
+                    </div>
+                    <div class="pattern-controls">
+                        <div class="control-group">
+                            <label>Time Range</label>
+                            <select id="pattern-time-range" onchange="updatePatternAnalysis()">
+                                <option value="1h">Last Hour</option>
+                                <option value="24h">Last 24 Hours</option>
+                                <option value="7d" selected>Last 7 Days</option>
+                                <option value="30d">Last 30 Days</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Confidence Threshold</label>
+                            <select id="pattern-confidence" onchange="updatePatternAnalysis()">
+                                <option value="low">Low (50%)</option>
+                                <option value="medium" selected>Medium (75%)</option>
+                                <option value="high">High (90%)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Pattern Type</label>
+                            <select id="pattern-type" onchange="updatePatternAnalysis()">
+                                <option value="all">All Patterns</option>
+                                <option value="behavioral">Behavioral</option>
+                                <option value="signature">Signature-based</option>
+                                <option value="anomaly">Anomaly-based</option>
+                            </select>
+                        </div>
+                    </div>
+                    <canvas id="patternChart"></canvas>
+                    <div class="analysis-results">
+                        <div class="result-item">
+                            <span class="result-label">Patterns Detected:</span>
+                            <span class="result-value" id="patterns-detected">47</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Confidence Score:</span>
+                            <span class="result-value" id="avg-confidence">85.3%</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Last Analysis:</span>
+                            <span class="result-value" id="last-analysis">2 minutes ago</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Correlation Matrix -->
+                <div class="analysis-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-network-wired"></i> CORRELATION MATRIX</h3>
+                        <div class="card-actions">
+                            <button class="btn-secondary" onclick="expandCorrelationMatrix()">
+                                <i class="fas fa-expand"></i> Full View
+                            </button>
+                            <button class="btn-secondary" onclick="exportCorrelation()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                    <div class="correlation-heatmap">
+                        <canvas id="correlationMatrix"></canvas>
+                    </div>
+                    <div class="correlation-legend">
+                        <div class="legend-item">
+                            <div class="legend-color high"></div>
+                            <span>Strong Correlation (>0.8)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color medium"></div>
+                            <span>Medium Correlation (0.5-0.8)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color low"></div>
+                            <span>Weak Correlation (<0.5)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Anomaly Detection -->
+                <div class="analysis-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-exclamation-circle"></i> ANOMALY DETECTION</h3>
+                        <div class="anomaly-status active">
+                            <i class="fas fa-robot"></i>
+                            <span id="ai-status">AI ACTIVE</span>
+                        </div>
+                    </div>
+                    <div class="anomaly-controls">
+                        <button class="btn-warning" onclick="retrainModel()">
+                            <i class="fas fa-brain"></i> Retrain Model
+                        </button>
+                        <button class="btn-secondary" onclick="viewAnomalyHistory()">
+                            <i class="fas fa-history"></i> History
+                        </button>
+                    </div>
+                    <div class="anomaly-list" id="anomaly-list">
+                        <div class="anomaly-item critical" data-score="95">
+                            <div class="anomaly-indicator"></div>
+                            <div class="anomaly-info">
+                                <div class="anomaly-title">Unusual data exfiltration pattern detected</div>
+                                <div class="anomaly-details">Source: Finance Server | Volume: 2.3GB | Destination: External IP</div>
+                                <div class="anomaly-score">95% anomaly confidence</div>
+                            </div>
+                            <div class="anomaly-actions">
+                                <button class="btn-danger btn-sm" onclick="blockAnomaly(this)">Block</button>
+                                <button class="btn-warning btn-sm" onclick="investigateAnomaly(this)">Investigate</button>
+                            </div>
+                            <div class="anomaly-time">2 min ago</div>
+                        </div>
+                        <div class="anomaly-item warning" data-score="78">
+                            <div class="anomaly-indicator"></div>
+                            <div class="anomaly-info">
+                                <div class="anomaly-title">Suspicious network beaconing pattern</div>
+                                <div class="anomaly-details">Host: workstation-045 | Frequency: 30min intervals | Duration: 4 hours</div>
+                                <div class="anomaly-score">78% anomaly confidence</div>
+                            </div>
+                            <div class="anomaly-actions">
+                                <button class="btn-danger btn-sm" onclick="blockAnomaly(this)">Block</button>
+                                <button class="btn-warning btn-sm" onclick="investigateAnomaly(this)">Investigate</button>
+                            </div>
+                            <div class="anomaly-time">5 min ago</div>
+                        </div>
+                        <div class="anomaly-item info" data-score="82">
+                            <div class="anomaly-indicator"></div>
+                            <div class="anomaly-info">
+                                <div class="anomaly-title">New malware family signature detected</div>
+                                <div class="anomaly-details">Family: Ransomware-X | Samples: 12 | Propagation: Email attachments</div>
+                                <div class="anomaly-score">82% anomaly confidence</div>
+                            </div>
+                            <div class="anomaly-actions">
+                                <button class="btn-danger btn-sm" onclick="blockAnomaly(this)">Block</button>
+                                <button class="btn-warning btn-sm" onclick="investigateAnomaly(this)">Investigate</button>
+                            </div>
+                            <div class="anomaly-time">8 min ago</div>
+                        </div>
+                        <div class="anomaly-item low" data-score="65">
+                            <div class="anomaly-indicator"></div>
+                            <div class="anomaly-info">
+                                <div class="anomaly-title">Unusual login pattern detected</div>
+                                <div class="anomaly-details">User: admin | Locations: 3 different countries | Time: Off-hours</div>
+                                <div class="anomaly-score">65% anomaly confidence</div>
+                            </div>
+                            <div class="anomaly-actions">
+                                <button class="btn-danger btn-sm" onclick="blockAnomaly(this)">Block</button>
+                                <button class="btn-warning btn-sm" onclick="investigateAnomaly(this)">Investigate</button>
+                            </div>
+                            <div class="anomaly-time">12 min ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Threat Hunting -->
+                <div class="analysis-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-crosshairs"></i> THREAT HUNTING</h3>
+                        <div class="card-actions">
+                            <button class="btn-success" onclick="startThreatHunt()">
+                                <i class="fas fa-hunting"></i> Start Hunt
+                            </button>
+                            <button class="btn-secondary" onclick="configureHunt()">
+                                <i class="fas fa-cog"></i> Configure
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hunting-controls">
+                        <div class="control-group">
+                            <label>Hunt Type</label>
+                            <select id="hunt-type" onchange="updateHuntParameters()">
+                                <option value="targeted">Targeted Hunt</option>
+                                <option value="broad">Broad Spectrum</option>
+                                <option value="behavioral">Behavioral Analysis</option>
+                                <option value="ioc">IOC-based</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Scope</label>
+                            <select id="hunt-scope" onchange="updateHuntParameters()">
+                                <option value="network">Network-wide</option>
+                                <option value="endpoint">Endpoint-focused</option>
+                                <option value="cloud">Cloud Services</option>
+                                <option value="all">All Systems</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="hunting-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Indicators Processed</span>
+                            <span class="metric-value" id="indicators-processed">1.2M</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Threats Identified</span>
+                            <span class="metric-value" id="threats-identified">47</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">False Positives</span>
+                            <span class="metric-value" id="false-positives">3</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Hunt Progress</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="hunt-progress-fill" style="width: 73%"></div>
+                            </div>
+                            <span class="metric-value" id="hunt-progress">73%</span>
+                        </div>
+                    </div>
+                    <div class="hunting-status" id="hunting-status">
+                        <div class="status-message">Hunt completed successfully - 47 potential threats identified</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

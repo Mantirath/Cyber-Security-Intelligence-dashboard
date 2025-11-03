@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenCTI - Observable Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>OpenCTI</span>
+            </div>
+            <span class="dashboard-label">OBSERVABLES</span>
+        </div>
+        <div class="header-center">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search observables, IOCs, indicators...">
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </button>
+            <button class="icon-btn">
+                <i class="fas fa-cog"></i>
+            </button>
+            <button class="icon-btn">
+                <i class="fas fa-user"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="nav-section">
+                <div class="nav-item" onclick="navigateTo('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('activities')">
+                    <i class="fas fa-bolt"></i>
+                    <span>Activities</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('analysis')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analysis</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('events')">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Events</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('investigations')">
+                    <i class="fas fa-search"></i>
+                    <span>Investigations</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('threats')">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Threats</span>
+                </div>
+                <div class="nav-item active" onclick="navigateTo('observables')">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Observables</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('knowledge')">
+                    <i class="fas fa-book"></i>
+                    <span>Knowledge</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('entities')">
+                    <i class="fas fa-cube"></i>
+                    <span>Entities</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('reports')">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('arsenal')">
+                    <i class="fas fa-database"></i>
+                    <span>Arsenal</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('data')">
+                    <i class="fas fa-folder"></i>
+                    <span>Data</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="observables-header">
+                <h1>Observable Intelligence Center</h1>
+                <p>Indicators of Compromise (IOCs) and threat observables management</p>
+            </div>
+
+            <div class="observables-toolbar">
+                <button class="btn-primary">
+                    <i class="fas fa-plus"></i> Add Observable
+                </button>
+                <button class="btn-secondary">
+                    <i class="fas fa-upload"></i> Bulk Import
+                </button>
+                <button class="btn-warning">
+                    <i class="fas fa-shield-alt"></i> Scan Network
+                </button>
+                <div class="filter-controls">
+                    <select class="filter-select">
+                        <option value="all">All Types</option>
+                        <option value="ip">IP Addresses</option>
+                        <option value="domain">Domains</option>
+                        <option value="hash">File Hashes</option>
+                        <option value="url">URLs</option>
+                    </select>
+                    <select class="filter-select">
+                        <option value="all">All Status</option>
+                        <option value="malicious">Malicious</option>
+                        <option value="suspicious">Suspicious</option>
+                        <option value="benign">Benign</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="observables-grid">
+                <!-- Observable Feed -->
+                <div class="observable-card large-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-rss"></i> OBSERVABLE FEED</h3>
+                        <div class="feed-controls">
+                            <button class="btn-secondary">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                            <button class="btn-secondary">
+                                <i class="fas fa-filter"></i> Filter
+                            </button>
+                        </div>
+                    </div>
+                    <div class="observable-feed">
+                        <div class="observable-item malicious">
+                            <div class="observable-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="observable-details">
+                                <div class="observable-value">192.168.1.100</div>
+                                <div class="observable-type">IP Address</div>
+                                <div class="observable-source">Firewall Alert</div>
+                            </div>
+                            <div class="observable-confidence">98%</div>
+                            <div class="observable-time">2 min ago</div>
+                        </div>
+                        <div class="observable-item suspicious">
+                            <div class="observable-icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="observable-details">
+                                <div class="observable-value">malicious-domain.com</div>
+                                <div class="observable-type">Domain</div>
+                                <div class="observable-source">DNS Query</div>
+                            </div>
+                            <div class="observable-confidence">85%</div>
+                            <div class="observable-time">5 min ago</div>
+                        </div>
+                        <div class="observable-item malicious">
+                            <div class="observable-icon">
+                                <i class="fas fa-skull-crossbones"></i>
+                            </div>
+                            <div class="observable-details">
+                                <div class="observable-value">a1b2c3d4e5f6...</div>
+                                <div class="observable-type">MD5 Hash</div>
+                                <div class="observable-source">Antivirus</div>
+                            </div>
+                            <div class="observable-confidence">95%</div>
+                            <div class="observable-time">8 min ago</div>
+                        </div>
+                        <div class="observable-item suspicious">
+                            <div class="observable-icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="observable-details">
+                                <div class="observable-value">http://suspicious-site.net</div>
+                                <div class="observable-type">URL</div>
+                                <div class="observable-source">Web Proxy</div>
+                            </div>
+                            <div class="observable-confidence">78%</div>
+                            <div class="observable-time">12 min ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Observable Types Distribution -->
+                <div class="observable-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-pie"></i> OBSERVABLE TYPES</h3>
+                        <button class="btn-secondary">
+                            <i class="fas fa-expand"></i> Details
+                        </button>
+                    </div>
+                    <canvas id="observableTypesChart"></canvas>
+                </div>
+
+                <!-- Threat Intelligence Sources -->
+                <div class="observable-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-database"></i> INTEL SOURCES</h3>
+                        <div class="source-status">
+                            <span class="status-indicator active"></span>
+                            <span>12/15 Active</span>
+                        </div>
+                    </div>
+                    <div class="intel-sources">
+                        <div class="source-item">
+                            <div class="source-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="source-info">
+                                <div class="source-name">VirusTotal</div>
+                                <div class="source-status-text">Active</div>
+                            </div>
+                            <div class="source-count">2.1K</div>
+                        </div>
+                        <div class="source-item">
+                            <div class="source-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="source-info">
+                                <div class="source-name">Shodan</div>
+                                <div class="source-status-text">Active</div>
+                            </div>
+                            <div class="source-count">1.8K</div>
+                        </div>
+                        <div class="source-item">
+                            <div class="source-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="source-info">
+                                <div class="source-name">AlienVault OTX</div>
+                                <div class="source-status-text">Active</div>
+                            </div>
+                            <div class="source-count">1.5K</div>
+                        </div>
+                        <div class="source-item">
+                            <div class="source-icon">
+                                <i class="fas fa-firewall"></i>
+                            </div>
+                            <div class="source-info">
+                                <div class="source-name">Internal Firewall</div>
+                                <div class="source-status-text">Warning</div>
+                            </div>
+                            <div class="source-count">892</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Observable Analytics -->
+                <div class="observable-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-line"></i> ANALYTICS</h3>
+                        <select class="time-selector">
+                            <option value="1h">1 Hour</option>
+                            <option value="24h" selected>24 Hours</option>
+                            <option value="7d">7 Days</option>
+                        </select>
+                    </div>
+                    <canvas id="observableAnalyticsChart"></canvas>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="observable-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-bolt"></i> QUICK ACTIONS</h3>
+                    </div>
+                    <div class="quick-actions-grid">
+                        <button class="action-btn" onclick="blockObservable()">
+                            <i class="fas fa-ban"></i>
+                            <span>Block Observable</span>
+                        </button>
+                        <button class="action-btn" onclick="whitelistObservable()">
+                            <i class="fas fa-check"></i>
+                            <span>Whitelist</span>
+                        </button>
+                        <button class="action-btn" onclick="investigateObservable()">
+                            <i class="fas fa-search"></i>
+                            <span>Investigate</span>
+                        </button>
+                        <button class="action-btn" onclick="exportObservables()">
+                            <i class="fas fa-download"></i>
+                            <span>Export IOCs</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
